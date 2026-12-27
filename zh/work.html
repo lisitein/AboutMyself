@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目 — 李艺华</title>
+<link rel="icon" href="../avatar.gif" type="image/gif">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body, h1, h2, h3, .statement, .statement-sub, .lede, p, li, .title, .desc, a {
+    font-family: var(--mono), "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  h1, h2, h3, .statement { font-weight: 600; }
+  p { line-height: 1.95; }
+  p { letter-spacing: 0.01em; line-height: 1.85; }
+  .lede { font-size: 14.5px; }
+  .project-title { font-family: var(--mono); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="identity" href="index.html"><img class="glyph" src="../avatar.gif" alt="">李艺华</a>
+    <nav class="site">
+      <a href="index.html">首页</a>
+      <a href="work.html" aria-current="page">项目</a>
+      <a href="reading.html">阅读</a>
+      <a href="log.html">日志</a>
+      <a href="about.html">关于</a>
+      <a href="../work.html" style="color:var(--ink-faint);">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>项目</h1>
+  <p class="lede">
+    四个主要项目，每一则写明它是在什么场景下做的、我负责了哪些判断、成果在哪里可以看到。
+  </p>
+
+  <!-- ============ 01 PALIMPSESTS ============ -->
+  <article class="project" id="palimpsests">
+    <div class="project-head">
+      <h2 style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">Palimpsests</h2>
+      <p class="context">
+        课程项目 · <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/490896">知识表示与抽取</a>
+        <span class="sep">/</span> 博洛尼亚大学 数字人文硕士
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> 小组项目
+      </p>
+    </div>
+
+    <p>
+      一套描述超文本关系的本体，用来建模文学与媒介作品如何跨文本、跨时代、跨文化地被继承、
+      转化与模仿。语料从《奥德赛》到《尤利西斯》，从《水浒传》到同人创作。
+    </p>
+
+    <h3 class="subhead">本体设计</h3>
+    <div class="block">
+      <p>
+        每一对文本身上不止一条关系，因为一次派生总是改变了一些东西、又保留了一些东西。
+        关系只保留大类，不再向下细分，这样各对文本之间仍然可以相互比较。
+        叙事元素的变化被直接挂到承载它的那条关系上，而不是当作整对文本的属性。
+      </p>
+      <p>
+        模型把「被搬运的是什么」（时空体、聚焦、世界规则、人物身份、关系拓扑）与
+        「怎么搬运的」（继承、转化、模仿）分开。关系拓扑独立成类，与关系类型区分开，
+        因为拓扑可以在关系性质改变之后依然存续。
+      </p>
+    </div>
+
+    <h3 class="subhead">标注</h3>
+    <div class="block">
+      <p>
+        我设计本体并手工标注了前三对。其余关系由大模型标注、人工审核。
+        每条关系都附带一段书面论证，所以每个分类都可以被反驳。共 67 条关系，覆盖 18 对文本。
+      </p>
+    </div>
+
+    <h3 class="subhead">成果</h3>
+    <div class="block">
+      <p>
+        本体公开。其上有 SPARQL 端点与案例浏览界面，站上任何一条说法都能回溯到对应的三元组。
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">我的部分</span>
+      本体设计 · 三对文本手工标注 · 大模型标注审核 · 演示图 · 界面参与
+    </div>
+
+    <div class="links">
+      <a href="https://lisitein.github.io/Palimpsests/"><span class="k">站点</span>lisitein.github.io/Palimpsests</a>
+      <a href="https://github.com/lisitein/Palimpsests/blob/main/palimpsests.ttl"><span class="k">本体</span>palimpsests.ttl</a>
+      <a href="https://github.com/lisitein/Palimpsests"><span class="k">仓库</span>github</a>
+    </div>
+  </article>
+
+  <!-- ============ 02 DONGPO ============ -->
+  <article class="project" id="dongpo">
+    <div class="project-head">
+      <h2 style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">寻迹东坡</h2>
+      <p class="context">
+        实习 · <a href="https://pkudh.org/">北京大学数字人文研究中心</a>
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> 团队项目
+      </p>
+    </div>
+
+    <p>
+      以地图为主界面，呈现北宋诗人苏轼一生行踪的数字人文项目。基础是五卷本《苏轼行踪考》。
+      地图是界面，图数据库是底座，一个以苏轼口吻说话的角色智能体同时驱动两者。
+    </p>
+
+    <h3 class="subhead">本体设计</h3>
+    <div class="block">
+      <p>
+        本体以事件为中心。一个事件的界定是「一次可独立定位的状态改变」，时间或地点至少一项可考。
+        地点、作品、人物都挂在事件记录之下，而不是自己居中，所以「随时间移动」成为模型的天然主轴，
+        而不是从模型派生出来的一个视图。
+      </p>
+    </div>
+
+    <h3 class="subhead">三层信息结构</h3>
+    <div class="block">
+      <p>
+        本体层、叙事层、应用层共用同一份图数据，层与层之间不再重新标注。
+        每一层施加不同的转化脚本与不同的分类方式，所以到页面上的是可以直接呈现的状态，
+        而事实基底始终是单一来源。一条陈述的可靠程度是数据里的一个字段，不是文案里的形容词。
+      </p>
+    </div>
+
+    <h3 class="subhead">智能体管线</h3>
+    <div class="block">
+      <p>
+        事实类提问只查已经建好的图数据库，所以答案落在整理过的数据上，而不是模型自身的记忆里。
+        另有一条检索管线负责召回，这样「有据可依」不会在边缘处退化成「答不出来」。
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">规模</span>
+      44,865 条 TTL 三元组，管线由此产出 610 个事件、507 件作品、211 个地点快照。
+      <br>
+      <span class="label" style="margin-top:8px;display:inline-block;">我的部分</span>
+      本体与受控词表设计 · 数据裁定 · 三层转化管线 · RAG 与工具契约 · 评测设计 · 界面与体验设计
+    </div>
+
+    <div class="links">
+      <a href="https://dongpo.pkudh.net/"><span class="k">站点</span>dongpo.pkudh.net</a>
+      <a href="https://dongpo.pkudh.net/maphtml/about.html"><span class="k">关于</span>项目页</a>
+    </div>
+  </article>
+
+  <!-- ============ 03 BLOOM ============ -->
+  <article class="project" id="bloom">
+    <div class="project-head">
+      <h2 style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">Bloom</h2>
+      <p class="context">
+        课程项目 · <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/443753">开放科学</a>
+        <span class="sep">/</span> 博洛尼亚大学 数字人文硕士
+        <span class="sep">/</span> 2026
+        <span class="sep">/</span> 小组项目
+      </p>
+    </div>
+
+    <p>
+      项目要回答的是：在六所意大利大学的 IRIS 仓储里，哪些机构、哪些国家、哪些学科在互相引用，
+      以及不同大学的模式是否不同。
+    </p>
+
+    <h3 class="subhead">学科层面的聚合</h3>
+    <div class="block">
+      <p>
+        我负责学科这一侧。上游环节把七套分类词表对齐到同一个美国国会图书馆分类框架；
+        我这一部分计算的是映射建立之后，学科层面的流动如何聚合，以及聚合结果以什么形式组织输出。
+      </p>
+    </div>
+
+    <h3 class="subhead">成果</h3>
+    <div class="block">
+      <p>
+        一篇论文、一个交互站点，以及一份带 DOI 的版本化软件发布。软件迭代三次，
+        最后一版分别输出「对」与「学科」两张表。
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">我的部分</span>
+      学科层面的聚合 · 词表对齐（前序环节）· 呈现
+    </div>
+
+    <div class="links">
+      <a href="https://open-sci.github.io/2025-2026/"><span class="k">站点</span>open-sci.github.io</a>
+      <a href="https://github.com/open-sci/2025-2026/tree/main/bloom"><span class="k">仓库</span>bloom/</a>
+      <a href="https://doi.org/10.5281/zenodo.20742816"><span class="k">DOI</span>10.5281/zenodo.20742816</a>
+    </div>
+  </article>
+
+  <!-- ============ 04 MONK ============ -->
+  <article class="project" id="monk">
+    <div class="project-head">
+      <h2 style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">The Name of Monk</h2>
+      <p class="context">
+        课程项目 · <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/454464">信息建模与网络技术</a>
+        <span class="sep">/</span> 博洛尼亚大学 数字人文硕士
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> 小组项目
+      </p>
+    </div>
+
+    <p>
+      围绕「Monk」这一个词的多义性建造的多媒体展陈，追踪它如何从中世纪修道院一路走到
+      二十世纪中叶的爵士俱乐部。
+    </p>
+
+    <h3 class="subhead">叙事组织</h3>
+    <div class="block">
+      <p>
+        论证由排序承担。同一批藏品被排两遍：一遍沿历史轴，从修道院清规、十八世纪的鞋扣制作
+        到比波普爵士；一遍沿语义轴，从 Monk 本身、到与 Monk 相邻之物、到与 Monk 有精神相通者。
+        一批藏品两种次序，展览因此靠重排而不是靠解说完成论证。
+      </p>
+    </div>
+
+    <h3 class="subhead">成果</h3>
+    <div class="block">
+      <p>
+        一个在线的展陈站点，同一批物件有两条不同的叙事路径，由一套统一的视觉语言串起差异极大的媒介。
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">我的部分</span>
+      双叙事信息架构 · 叙事页设计 · 基础 CSS · 中世纪与哥特主题 · 标志设计
+    </div>
+
+    <div class="links">
+      <a href="https://the-name-of-monk.github.io/The-Name-of-Monk/"><span class="k">站点</span>the-name-of-monk.github.io</a>
+      <a href="https://the-name-of-monk.github.io/The-Name-of-Monk/narratives.html"><span class="k">叙事</span>narratives.html</a>
+      <a href="https://github.com/The-Name-of-Monk/The-Name-of-Monk"><span class="k">仓库</span>github</a>
+    </div>
+  </article>
+
+  <h2 style="margin-top:64px;">其他项目</h2>
+  <p class="small muted" style="margin-bottom:22px;">
+    规模较小或完成度不高的作品。留作能力与经历的记录，不作为主要条目。
+  </p>
+
+  <ul class="index-list">
+    <li>
+      <span class="idx">Brigata</span>
+      <span>
+        <span class="title"><a href="https://github.com/lisitein/Brigata">跨图数据库与关系数据库的查询引擎</a></span>
+        <span class="desc">用 Python 整合 DOAJ 图数据库（Blazegraph）中的期刊元数据与 SQLite 中的 Scimago 学科分类。课程项目；交付版本中部分预期功能未能稳定运行。</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Cultists</span>
+      <span>
+        <span class="title"><a href="https://gro-w.github.io/cultists/">叙事与剧本</a></span>
+        <span class="desc">基于 Cultists 引擎的浏览器游戏，负责剧本与叙事。早期版本已发布，修订版在制作中。</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Woolf</span>
+      <span>
+        <span class="title"><a href="https://github.com/SinerYuu/ISCH-A-Room-of-Virginia-Woolf-s-Own-">XML/TEI 到 RDF 的转化</a></span>
+        <span class="desc">数字展陈项目的转化管线与理论模型，信息科学与文化遗产课程。</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Galileo</span>
+      <span>
+        <span class="title"><a href="https://github.com/SinerYuu/Galileo-s-Four-Keys-Digital-Heritage-and-Multimedia-24-25">叙事与视觉效果</a></span>
+        <span class="desc">数字文化遗产展陈的叙事结构与视觉处理，数字遗产与多媒体课程。</span>
+      </span>
+    </li>
+  </ul>
+
+  <footer class="site">
+    <span>李艺华 · 博洛尼亚大学 数字人文</span>
+    <span><a href="mailto:yihua.li@studio.unibo.it">yihua.li@studio.unibo.it</a></span>
+    <span><a href="https://github.com/lisitein">github</a></span>
+  </footer>
+
+</main>
+</body>
+</html>

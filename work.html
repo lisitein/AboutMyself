@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Li Yihua</title>
+<link rel="icon" href="avatar.gif" type="image/gif">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="identity" href="index.html"><img class="glyph" src="avatar.gif" alt="">LI YIHUA</a>
+    <nav class="site">
+      <a href="index.html">Index</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="reading.html">Reading</a>
+      <a href="log.html">Log</a>
+      <a href="about.html">About</a>
+      <a href="zh/work.html" style="color:var(--ink-faint);">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Work</h1>
+  <p class="lede">
+    Four projects. Each entry states the context it was made in, the decisions I was
+    responsible for, and where the output can be inspected.
+  </p>
+
+  <!-- ============ 01 PALIMPSESTS ============ -->
+  <article class="project" id="palimpsests">
+    <div class="project-head">
+      <h2 class="project-title" style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">Palimpsests</h2>
+      <p class="context">
+        Project for <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/490896">Knowledge Representation and Extraction</a>
+        <span class="sep">/</span> MSc Digital Humanities, University of Bologna
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> group project
+      </p>
+    </div>
+
+    <p>
+      An ontology for hypertextual relations, modelling how literary and media works are
+      inherited, transformed, and imitated across texts, times, and cultures. The corpus runs
+      from the <em>Odyssey</em> to <em>Ulysses</em>, from <em>Water Margin</em> to fan fiction.
+    </p>
+
+    <h3 class="subhead">Ontology design</h3>
+    <div class="block">
+      <p>
+        Every text pairing carries more than one relation, because a single derivation changes
+        some things and keeps others. Relations stay at the level of broad categories rather
+        than being subdivided further, so that pairs remain comparable to one another. Changes
+        in narrative elements are tied to the relation that carries them, rather than treated
+        as attributes of the pairing as a whole.
+      </p>
+      <p>
+        The model separates what is carried (chronotope, focalization, world-rules, character
+        identity, relation topology) from how it is carried (inheritance, transformation,
+        imitation). Relational topology has its own class, distinct from relational type,
+        because a topology can survive transposition while the relation itself changes.
+      </p>
+    </div>
+
+    <h3 class="subhead">Annotation</h3>
+    <div class="block">
+      <p>
+        I designed the ontology and annotated the first three pairings by hand. The remaining
+        relations were LLM-annotated and human-reviewed. Every relation carries a written
+        rationale, so each classification can be argued with. 67 relations across 18 pairings.
+      </p>
+    </div>
+
+    <h3 class="subhead">Output</h3>
+    <div class="block">
+      <p>
+        The ontology is published openly. A SPARQL endpoint and a case-study browser sit on
+        top of it, so any claim on the site can be traced back to the underlying triples.
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">My part</span>
+      Ontology design · hand annotation of three pairings · review of LLM annotations ·
+      demonstration figures · UI contribution
+    </div>
+
+    <div class="links">
+      <a href="https://lisitein.github.io/Palimpsests/"><span class="k">site</span>lisitein.github.io/Palimpsests</a>
+      <a href="https://github.com/lisitein/Palimpsests/blob/main/palimpsests.ttl"><span class="k">ontology</span>palimpsests.ttl</a>
+      <a href="https://github.com/lisitein/Palimpsests"><span class="k">repo</span>github</a>
+    </div>
+  </article>
+
+  <!-- ============ 02 DONGPO ============ -->
+  <article class="project" id="dongpo">
+    <div class="project-head">
+      <h2 class="project-title" style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">Dongpo</h2>
+      <p class="context">
+        Internship · <a href="https://pkudh.org/">Research Center for Digital Humanities, Peking University</a>
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> team project
+      </p>
+    </div>
+
+    <p>
+      A digital-humanities project mapping the life and travels of the Song poet Su Shi, built
+      on the five-volume chronological study <em>苏轼行踪考</em>. The map is the interface; the
+      graph database is the substrate; a character agent speaks in Su Shi's voice and drives
+      both.
+    </p>
+
+    <h3 class="subhead">Ontology design</h3>
+    <div class="block">
+      <p>
+        The ontology is event-centred. An event is defined as a change of state that can be
+        independently located, with at least one of time or place attested. Places, works, and
+        persons hang off the event record rather than sitting at the centre, so travel through
+        time becomes the natural axis of the model rather than a view derived from it.
+      </p>
+    </div>
+
+    <h3 class="subhead">Three-layer information structure</h3>
+    <div class="block">
+      <p>
+        Ontology, narrative, and application share the same underlying graph, with no
+        re-annotation between layers. Each layer applies different transformation scripts and
+        different classifications, so what reaches the page is presentation-ready while the
+        facts stay single-sourced. A statement's reliability is a field in the data rather than
+        an adjective in the prose.
+      </p>
+    </div>
+
+    <h3 class="subhead">Agent pipeline</h3>
+    <div class="block">
+      <p>
+        Factual queries hit only the pre-built graph database, so answers stay grounded in
+        curated data rather than model memory. A separate retrieval pipeline covers recall
+        gaps, so grounding does not turn into silence at the edges.
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">Scale</span>
+      44,865 TTL triples, from which the pipeline derives 610 events, 507 works and
+      211 place snapshots.
+      <br>
+      <span class="label" style="margin-top:8px;display:inline-block;">My part</span>
+      Ontology and vocabulary design · data curation · three-layer transformation pipeline ·
+      RAG and tool contracts · evaluation design · UI/UX
+    </div>
+
+    <div class="links">
+      <a href="https://dongpo.pkudh.net/"><span class="k">site</span>dongpo.pkudh.net</a>
+      <a href="https://dongpo.pkudh.net/maphtml/about.html"><span class="k">about</span>project page</a>
+    </div>
+  </article>
+
+  <!-- ============ 03 BLOOM ============ -->
+  <article class="project" id="bloom">
+    <div class="project-head">
+      <h2 class="project-title" style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">Bloom</h2>
+      <p class="context">
+        Project for <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/443753">Open Science</a>
+        <span class="sep">/</span> MSc Digital Humanities, University of Bologna
+        <span class="sep">/</span> 2026
+        <span class="sep">/</span> group project
+      </p>
+    </div>
+
+    <p>
+      The project asked which institutions, countries, and disciplines cite each other's work
+      in the IRIS repositories of six Italian universities, and whether those patterns differ
+      between universities.
+    </p>
+
+    <h3 class="subhead">Discipline-level aggregation</h3>
+    <div class="block">
+      <p>
+        I worked on the discipline side of the pipeline. The upstream stage mapped seven
+        classification vocabularies onto a shared Library of Congress framework; my part
+        computed how disciplinary flows aggregate once those mappings were in place, and how
+        the resulting output is structured for presentation.
+      </p>
+    </div>
+
+    <h3 class="subhead">Output</h3>
+    <div class="block">
+      <p>
+        A paper, an interactive site, and a versioned software release carrying a DOI. The
+        release has three iterations, the last of which produces separate tables of pairs and
+        of disciplines.
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">My part</span>
+      Discipline-level aggregation · vocabulary alignment (prior stage) · presentation
+    </div>
+
+    <div class="links">
+      <a href="https://open-sci.github.io/2025-2026/"><span class="k">site</span>open-sci.github.io</a>
+      <a href="https://github.com/open-sci/2025-2026/tree/main/bloom"><span class="k">repo</span>bloom/</a>
+      <a href="https://doi.org/10.5281/zenodo.20742816"><span class="k">doi</span>10.5281/zenodo.20742816</a>
+    </div>
+  </article>
+
+  <!-- ============ 04 MONK ============ -->
+  <article class="project" id="monk">
+    <div class="project-head">
+      <h2 class="project-title" style="text-transform:none;letter-spacing:-0.01em;border:none;padding:0;margin:0 0 6px;font-size:17px;color:var(--ink);">The Name of Monk</h2>
+      <p class="context">
+        Project for <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/454464">Information Modelling and Web Technologies</a>
+        <span class="sep">/</span> MSc Digital Humanities, University of Bologna
+        <span class="sep">/</span> 2025
+        <span class="sep">/</span> group project
+      </p>
+    </div>
+
+    <p>
+      A multimedia museum built around the polysemy of one word, tracing how "Monk" travelled
+      from the medieval cloister to a mid-century jazz club.
+    </p>
+
+    <h3 class="subhead">Narrative organisation</h3>
+    <div class="block">
+      <p>
+        The argument is carried by the ordering. The same collection is arranged twice: once
+        along a historical axis, from the monastic rule through eighteenth-century
+        buckle-making to bebop, and once along a semantic one, moving from what Monk is in
+        itself, to what is adjacent to it, to what shares its spirit. Two orders over one
+        collection, so the exhibition argues by rearrangement rather than by explanation.
+      </p>
+    </div>
+
+    <h3 class="subhead">Output</h3>
+    <div class="block">
+      <p>
+        A live exhibition site with two distinct narrative paths through a shared set of
+        objects, held together by a single visual language across very different media.
+      </p>
+    </div>
+
+    <div class="role">
+      <span class="label">My part</span>
+      Two-narrative information architecture · narrative page design · base CSS ·
+      medieval and gothic theme · logo
+    </div>
+
+    <div class="links">
+      <a href="https://the-name-of-monk.github.io/The-Name-of-Monk/"><span class="k">site</span>the-name-of-monk.github.io</a>
+      <a href="https://the-name-of-monk.github.io/The-Name-of-Monk/narratives.html"><span class="k">narratives</span>narratives.html</a>
+      <a href="https://github.com/The-Name-of-Monk/The-Name-of-Monk"><span class="k">repo</span>github</a>
+    </div>
+  </article>
+
+  <h2 style="margin-top:64px;">Other projects</h2>
+  <p class="small muted" style="margin-bottom:22px;">
+    Smaller or less complete work. Kept as a record of what I have handled, not as
+    flagship entries.
+  </p>
+
+  <ul class="index-list">
+    <li>
+      <span class="idx">Brigata</span>
+      <span>
+        <span class="title"><a href="https://github.com/lisitein/Brigata">A query engine over a graph and a relational database</a></span>
+        <span class="desc">Python engine integrating DOAJ journal metadata from Blazegraph with Scimago categories in SQLite. Built as a course project; parts of the intended functionality did not work reliably in the delivered version.</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Cultists</span>
+      <span>
+        <span class="title"><a href="https://gro-w.github.io/cultists/">Narrative and scriptwriting</a></span>
+        <span class="desc">Script and narrative for a browser game built on the Cultists engine. An earlier build was released; a revised version is in progress.</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Woolf</span>
+      <span>
+        <span class="title"><a href="https://github.com/SinerYuu/ISCH-A-Room-of-Virginia-Woolf-s-Own-">XML/TEI to RDF transformation</a></span>
+        <span class="desc">Transformation pipeline and theoretical model for a digital exhibition project, Information Science and Cultural Heritage.</span>
+      </span>
+    </li>
+    <li>
+      <span class="idx">Galileo</span>
+      <span>
+        <span class="title"><a href="https://github.com/SinerYuu/Galileo-s-Four-Keys-Digital-Heritage-and-Multimedia-24-25">Narrative and visual effects</a></span>
+        <span class="desc">Narrative structure and visual treatment for a digital heritage exhibition, Digital Heritage and Multimedia.</span>
+      </span>
+    </li>
+  </ul>
+
+  <footer class="site">
+    <span>Li Yihua · Digital Humanities, University of Bologna</span>
+    <span><a href="mailto:yihua.li@studio.unibo.it">yihua.li@studio.unibo.it</a></span>
+    <span><a href="https://github.com/lisitein">github</a></span>
+  </footer>
+
+</main>
+</body>
+</html>
